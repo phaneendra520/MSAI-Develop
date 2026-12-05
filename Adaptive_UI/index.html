@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AdaptiveUI: An AI-Based Adaptive Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="mode-novice">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>AdaptiveUI</h1>
+        <p class="tagline">A workspace launcher that learns how you work</p>
+      </div>
+    </div>
+    <div class="controls" role="group" aria-label="Adaptation controls">
+      <label class="switch">
+        <input type="checkbox" id="toggleAdapt" checked />
+        <span>Adaptation on</span>
+      </label>
+      <select id="modeOverride" aria-label="Interface level">
+        <option value="auto">Level: automatic</option>
+        <option value="novice">Level: novice</option>
+        <option value="intermediate">Level: intermediate</option>
+        <option value="expert">Level: expert</option>
+      </select>
+      <button id="btnDemo" class="ghost" title="Replay 60 simulated interactions to see the interface adapt">Run demo session</button>
+      <button id="btnReset" class="ghost">Reset learning</button>
+    </div>
+  </header>
+
+  <div id="coach" class="coach" role="status">
+    <strong>Welcome.</strong> Pick any tool below. AdaptiveUI watches which tools you open, in what order and at what time of day,
+    and gradually rearranges a <em>Suggested</em> row for you. The main grid never moves, so you can always find things in the same place.
+    <button id="btnHelp" class="link">Show me more tips</button>
+  </div>
+
+  <main class="layout">
+    <section class="workspace">
+      <div id="suggestBar" class="suggest" aria-live="polite">
+        <div class="suggest-head">
+          <h2>Suggested for you</h2>
+          <span id="presentationTag" class="tag"></span>
+        </div>
+        <div id="suggestList" class="suggest-list"></div>
+      </div>
+
+      <h2 class="section-title">All tools</h2>
+      <div id="grid" class="grid" role="list"></div>
+
+      <div id="panel" class="panel" hidden>
+        <div class="panel-head">
+          <h2 id="panelTitle">Tool</h2>
+          <button id="btnBack" class="ghost">Back to dashboard</button>
+        </div>
+        <p id="panelBody"></p>
+      </div>
+    </section>
+
+    <aside class="insights" aria-label="Adaptation insights">
+      <h2>What the AI has learned</h2>
+
+      <div class="card">
+        <h3>Interface level</h3>
+        <p><span id="levelBadge" class="badge">novice</span></p>
+        <p class="muted" id="levelWhy"></p>
+      </div>
+
+      <div class="card">
+        <h3>Prediction ensemble weights</h3>
+        <div id="weights"></div>
+        <p class="muted">Learned online: the model trusts whichever signal has predicted you best.</p>
+      </div>
+
+      <div class="card">
+        <h3>Prediction accuracy</h3>
+        <div class="kpis">
+          <div><span id="kTop3">0%</span><small>top-3 hit</small></div>
+          <div><span id="kTop1">0%</span><small>top-1 hit</small></div>
+          <div><span id="kN">0</span><small>selections</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Presentation (bandit)</h3>
+        <div id="bandit"></div>
+      </div>
+
+      <div class="card">
+        <h3>Target size</h3>
+        <p><span id="scaleBadge" class="badge">100%</span> <span class="muted" id="missRate"></span></p>
+      </div>
+
+      <div class="card">
+        <h3>Recent events</h3>
+        <ol id="log" class="log"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    MSAI-631 Adaptive UI project · Phaneendra Yerra · Learning is stored only in this browser (localStorage).
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/adaptive-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

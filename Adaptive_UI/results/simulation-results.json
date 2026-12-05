@@ -1,0 +1,126 @@
+[
+  {
+    "persona": "Routine analyst (fixed sequences)",
+    "n": 200,
+    "scores": {
+      "Static (no adaptation)": {
+        "top3": 0.32160804020100503,
+        "mrr": 0.2969058858506101
+      },
+      "Frequency only": {
+        "top3": 0.3165829145728643,
+        "mrr": 0.3093932867802218
+      },
+      "Sequence only (Markov)": {
+        "top3": 0.7085427135678392,
+        "mrr": 0.6631798965969821
+      },
+      "Time-of-day only": {
+        "top3": 0.5678391959798995,
+        "mrr": 0.4589883037119222
+      },
+      "AdaptiveUI ensemble": {
+        "top3": 0.7638190954773869,
+        "mrr": 0.665359263851726
+      }
+    },
+    "weights": {
+      "frequency": 0.019568333473082684,
+      "sequence": 0.9608633330538348,
+      "context": 0.019568333473082684
+    }
+  },
+  {
+    "persona": "Context worker (time-of-day, random order)",
+    "n": 300,
+    "scores": {
+      "Static (no adaptation)": {
+        "top3": 0.18394648829431437,
+        "mrr": 0.27195316760534166
+      },
+      "Frequency only": {
+        "top3": 0.29431438127090304,
+        "mrr": 0.299580974580975
+      },
+      "Sequence only (Markov)": {
+        "top3": 0.5852842809364549,
+        "mrr": 0.44768987051595727
+      },
+      "Time-of-day only": {
+        "top3": 0.8862876254180602,
+        "mrr": 0.5790709290709294
+      },
+      "AdaptiveUI ensemble": {
+        "top3": 0.8795986622073578,
+        "mrr": 0.5738934978065416
+      }
+    },
+    "weights": {
+      "frequency": 0.019742953236694658,
+      "sequence": 0.019742953236694658,
+      "context": 0.9605140935266107
+    }
+  },
+  {
+    "persona": "Explorer (popularity only, Zipf)",
+    "n": 300,
+    "scores": {
+      "Static (no adaptation)": {
+        "top3": 0.13043478260869565,
+        "mrr": 0.21657485027050327
+      },
+      "Frequency only": {
+        "top3": 0.568561872909699,
+        "mrr": 0.4861552698509219
+      },
+      "Sequence only (Markov)": {
+        "top3": 0.47491638795986624,
+        "mrr": 0.411839489013402
+      },
+      "Time-of-day only": {
+        "top3": 0.5451505016722408,
+        "mrr": 0.46567792111270373
+      },
+      "AdaptiveUI ensemble": {
+        "top3": 0.5719063545150501,
+        "mrr": 0.4853260266303742
+      }
+    },
+    "weights": {
+      "frequency": 0.9416312935768778,
+      "sequence": 0.0357571513255838,
+      "context": 0.022611555097538434
+    }
+  },
+  {
+    "persona": "Role change (concept drift at midpoint)",
+    "n": 180,
+    "scores": {
+      "Static (no adaptation)": {
+        "top3": 0.16759776536312848,
+        "mrr": 0.2253545027288049
+      },
+      "Frequency only": {
+        "top3": 0.2849162011173184,
+        "mrr": 0.28811176408941797
+      },
+      "Sequence only (Markov)": {
+        "top3": 0.8212290502793296,
+        "mrr": 0.6902438188751036
+      },
+      "Time-of-day only": {
+        "top3": 0.553072625698324,
+        "mrr": 0.4064491684603422
+      },
+      "AdaptiveUI ensemble": {
+        "top3": 0.8324022346368715,
+        "mrr": 0.680469701000427
+      }
+    },
+    "weights": {
+      "frequency": 0.10762756113501785,
+      "sequence": 0.8490211265737826,
+      "context": 0.04335131229119939
+    }
+  }
+]

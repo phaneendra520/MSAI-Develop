@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AdaptiveUI Baseline (static, non-adaptive)</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<!--
+  Version 0: the original system before adaptation was added.
+  A fixed grid of 12 tools; every user sees the same layout forever.
+  Kept in the repository so the before/after comparison is reproducible.
+-->
+<body class="mode-novice">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div><h1>AdaptiveUI (baseline)</h1><p class="tagline">Static launcher: same layout for every user</p></div>
+    </div>
+    <a href="../index.html" class="ghost" style="font-size:.85rem">Open adaptive version →</a>
+  </header>
+  <main class="layout" style="grid-template-columns:1fr">
+    <section>
+      <h2 class="section-title">All tools</h2>
+      <div id="grid" class="grid"></div>
+      <div id="panel" class="panel" hidden>
+        <div class="panel-head"><h2 id="panelTitle"></h2><button id="btnBack" class="ghost">Back</button></div>
+        <p id="panelBody"></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const TOOLS = [
+      ['email','Email','✉','Read and send messages'], ['calendar','Calendar','▦','Meetings and deadlines'],
+      ['tasks','Tasks','✓','Your to-do list'], ['notes','Notes','✎','Quick notes and drafts'],
+      ['files','Files','▤','Documents and shared folders'], ['chat','Team Chat','☏','Talk with your team'],
+      ['reports','Reports','▥','Build and export reports'], ['analytics','Analytics','↗','Charts and KPIs'],
+      ['search','Search','⌕','Find anything'], ['learning','Learning','✦','Courses and tutorials'],
+      ['settings','Settings','⚙','Preferences and accounts'], ['help','Help Desk','?','Get support'],
+    ];
+    const grid = document.getElementById('grid'), panel = document.getElementById('panel');
+    grid.innerHTML = TOOLS.map(([id, l, i, d]) =>
+      `<button class="tile" data-id="${id}"><span class="icon">${i}</span><span class="label">${l}</span><span class="desc">${d}</span></button>`).join('');
+    grid.addEventListener('click', (e) => {
+      const t = e.target.closest('.tile'); if (!t) return;
+      const [, l, i, d] = TOOLS.find((x) => x[0] === t.dataset.id);
+      document.getElementById('panelTitle').textContent = i + '  ' + l;
+      document.getElementById('panelBody').textContent = d + '. (Placeholder workspace.)';
+      grid.hidden = true; panel.hidden = false;
+    });
+    document.getElementById('btnBack').onclick = () => { grid.hidden = false; panel.hidden = true; };
+  </script>
+</body>
+</html>

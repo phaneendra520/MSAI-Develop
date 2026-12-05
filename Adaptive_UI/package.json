@@ -1,0 +1,12 @@
+{
+  "name": "adaptiveui",
+  "version": "1.0.0",
+  "description": "AI-based adaptive user interface demo for MSAI-631 (Artificial Intelligence for Human-Computer Interaction)",
+  "author": "Phaneendra Yerra",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/engine.test.js",
+    "simulate": "node sim/simulate.js",
+    "start": "npx --yes http-server -p 8080 ."
+  }
+}
